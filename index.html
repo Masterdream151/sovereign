@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sovereign chess and checkers</title>
+<meta name="claude:search" content="Sovereign is a 3D chess and checkers game set in a dark, lamplit gallery. Play a friend on one device or an adjustable computer opponent, with American 8x8 checkers or International 10x10 draughts. Three swappable luxury sets in walnut, marble and glass, live opening names, tactic callouts, an evaluation bar, move replay and an opening explorer. Also known as a chess board, draughts game or chess trainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0807">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<style>
+  html,body{height:100%;margin:0;background:#0b0807;color:#efe5d5;overflow:hidden;overscroll-behavior:none}
+  #veil{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(120% 90% at 50% 38%,#2a1a10 0,#120b08 48%,#070504 100%);transition:opacity .9s ease,visibility .9s;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}
+  #veil b{font:400 clamp(38px,9vw,64px)/1 Marcellus,Georgia,serif;color:#ecd9b4;letter-spacing:.02em}
+  #veil span{color:#b6a68e;min-height:1.5em}
+  #veil i{display:block;width:min(240px,60vw);height:2px;background:#3a2a1c;border-radius:2px;overflow:hidden}
+  #veil i::after{content:"";display:block;height:100%;width:100%;background:#d8b67e;transform:scaleX(var(--p,.06));transform-origin:0 50%;transition:transform .35s ease}
+  #veil.gone{opacity:0;visibility:hidden}
+</style>
+</head>
+<body>
+<canvas id="room" tabindex="0" aria-label="Game board. Select a piece, then a marked square. You can also type moves in the move field."></canvas>
+<header id="bar"></header>
+<aside id="rail" aria-label="Game"></aside>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="modal" hidden></div>
+<section id="sheet" hidden aria-modal="true" role="dialog" aria-labelledby="sheet-title"></section>
+<div id="live" class="sr" aria-live="polite"></div>
+<div id="veil"><b>Sovereign</b><i></i><span>Laying out the pieces</span></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
